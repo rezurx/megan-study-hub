@@ -4,7 +4,9 @@
 //   id          short unique id (letters, digits, dashes)
 //   name        what Megan sees on the card
 //   codes       course codes at her college, shown under the name
-//   emoji       card icon
+//   icon        card icon image (square, transparent). Optional; `emoji` is the fallback
+//   avatar      small round picture of Megan for this subject, used in Study today. Optional
+//   emoji       fallback icon when there is no image yet
 //   color       card accent color (hex)
 //   status      'live' (has an app) or 'planned' (shows as "coming soon")
 //   url         where the course app lives. Must be on the same site as the hub
@@ -33,6 +35,8 @@ export const COURSES = [
     name: 'Anatomy & Physiology',
     codes: ['BIOL 2010', 'BIOL 2020'],
     emoji: '🫀',
+    icon: 'img/courses/ap.webp',
+    avatar: 'img/avatars/nursing.webp',
     color: '#0f766e',
     status: 'live',
     url: 'https://rezurx.github.io/Anatomy-Physiology/',
@@ -47,6 +51,8 @@ export const COURSES = [
     name: 'Chemistry',
     codes: ['CHEM 1030'],
     emoji: '⚗️',
+    icon: 'img/courses/chem.webp',
+    avatar: 'img/avatars/chem.webp',
     color: '#6d28d9',
     status: 'live',
     url: 'https://rezurx.github.io/chemistry/',
@@ -61,6 +67,8 @@ export const COURSES = [
     name: 'Sociology',
     codes: ['SOCI 1010'],
     emoji: '🧑‍🤝‍🧑',
+    icon: 'img/courses/soc.webp',
+    avatar: 'img/avatars/soc.webp',
     color: '#b45309',
     status: 'planned',
     exams: [],
@@ -70,6 +78,8 @@ export const COURSES = [
     name: 'Fundamentals of Communication',
     codes: ['COMM 2025'],
     emoji: '🎤',
+    icon: 'img/courses/comm.webp',
+    avatar: 'img/avatars/comm.webp',
     color: '#be185d',
     status: 'planned',
     exams: [],

@@ -9,6 +9,10 @@ let errors = 0;
 const fail = (msg) => { errors++; console.error(`FAIL ${msg}`); };
 const EM_DASH = /\u2014/; // project style: no em dashes
 
+// Service worker precache list (checked further down).
+const sw = readFileSync(join(root, 'sw.js'), 'utf8');
+const assets = JSON.parse(sw.match(/const ASSETS = (\[[\s\S]*?\]);/)[1].replace(/'/g, '"').replace(/,\s*\]/, ']'));
+
 // ---- Course list ----
 const ids = new Set();
 const keys = new Set();
@@ -23,6 +27,11 @@ for (const [i, c] of COURSES.entries()) {
   if (!['live', 'planned'].includes(c.status)) fail(`${where}: status must be live or planned`);
   if (!Array.isArray(c.exams)) fail(`${where}: exams must be a list (can be empty)`);
   for (const e of c.exams || []) if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date || '')) fail(`${where}: exam date ${e.date} is not YYYY-MM-DD`);
+  for (const f of ['icon', 'avatar']) {
+    if (c[f] === undefined) continue;
+    if (!existsSync(join(root, c[f]))) fail(`${where}: ${f} file ${c[f]} not found`);
+    else if (!assets.includes(c[f])) fail(`${where}: ${f} ${c[f]} is not in the sw.js ASSETS list`);
+  }
   if (c.status === 'live') {
     // Same site as the hub, or the hub cannot read saved progress.
     if (!/^https:\/\/rezurx\.github\.io\/[\w.-]+\/$/.test(c.url || '')) fail(`${where}: url must be https://rezurx.github.io/<repo>/ (same site as the hub)`);
@@ -52,8 +61,6 @@ for (const f of walk(root)) {
 }
 
 // Everything the service worker precaches must exist, or install fails.
-const sw = readFileSync(join(root, 'sw.js'), 'utf8');
-const assets = JSON.parse(sw.match(/const ASSETS = (\[[\s\S]*?\]);/)[1].replace(/'/g, '"').replace(/,\s*\]/, ']'));
 for (const a of assets) if (a !== './' && !existsSync(join(root, a))) fail(`sw.js precaches missing file ${a}`);
 for (const f of readdirSync(join(root, 'js'))) if (!assets.includes(`js/${f}`)) fail(`sw.js does not precache js/${f}`);
 

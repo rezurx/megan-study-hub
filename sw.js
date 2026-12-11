@@ -4,12 +4,14 @@
 // The hub shares its site (rezurx.github.io) with the course apps, and the Cache Storage is shared
 // too. This worker only ever deletes caches whose names start with its own prefix.
 const PREFIX = 'study-hub-';
-const VERSION = `${PREFIX}v1`;
+const VERSION = `${PREFIX}v2`;
 const ASSETS = [
   './', 'index.html', 'css/hub.css', 'manifest.webmanifest',
   'js/app.js', 'js/courses.js', 'js/summary.js', 'js/demo.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
-  'img/megan/wave.webp', 'img/megan/coffee.webp',
+  'img/megan/welcome.webp', 'img/megan/caught-up.webp', 'img/megan/thumbs-up.webp',
+  'img/courses/ap.webp', 'img/courses/chem.webp', 'img/courses/soc.webp', 'img/courses/comm.webp',
+  'img/avatars/nursing.webp', 'img/avatars/chem.webp', 'img/avatars/soc.webp', 'img/avatars/comm.webp',
 ];
 const SCOPE = new URL('./', self.location).pathname;
 
