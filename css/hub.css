@@ -54,7 +54,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px; outline: none; }
 .demo-note { background: #fef3c7; color: #78350f; padding: 8px 12px; border-radius: 10px; }
 
 .hello { display: flex; align-items: center; gap: 16px; margin: 8px 0 20px; }
-.hello-img { border-radius: 50%; background: var(--surface-2); object-fit: cover; flex: none; }
+.hello-img { border-radius: 50%; background: color-mix(in srgb, var(--brand) 14%, var(--surface)); object-fit: cover; object-position: top; flex: none; }
 .hello h1 { font-size: 1.6rem; }
 .hello p { margin: 4px 0 0; }
 
@@ -68,9 +68,10 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px; outline: none; }
 }
 .today-list a:hover, .today-list a:focus-visible { background: color-mix(in srgb, var(--c) 12%, var(--surface-2)); }
 .today-emoji { font-size: 1.5rem; }
+.today-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: color-mix(in srgb, var(--c) 18%, var(--surface)); }
 .go { font-size: 1.5rem; color: var(--muted); }
 .all-done { display: flex; align-items: center; gap: 12px; }
-.all-done img { border-radius: 50%; }
+.all-done img { object-fit: contain; flex: none; }
 
 .section-h { font-size: 1.1rem; margin: 24px 0 10px; }
 .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
@@ -83,7 +84,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px; outline: none; }
 .course-main:hover h3, .course-main:focus-visible h3 { text-decoration: underline; }
 .course header { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
 .course header p { margin: 0; font-size: 0.875rem; }
-.emoji { font-size: 2rem; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; background: color-mix(in srgb, var(--c) 14%, var(--surface)); flex: none; }
+.emoji { font-size: 2rem; width: 56px; height: 56px; object-fit: contain; padding: 4px; display: grid; place-items: center; border-radius: 12px; background: color-mix(in srgb, var(--c) 14%, var(--surface)); flex: none; }
 .bar { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
 .bar span { display: block; height: 100%; background: var(--c); border-radius: 99px; }
 .course-main > p { margin: 6px 0 0; }

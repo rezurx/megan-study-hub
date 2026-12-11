@@ -53,7 +53,7 @@ function render() {
   $('#main').innerHTML = `
     ${demo ? '<p class="demo-note">Demo mode: this is made-up progress. <a href="./">Show real progress</a></p>' : ''}
     <section class="hello">
-      <img class="hello-img" src="img/megan/wave.webp" alt="" width="96" height="96">
+      <img class="hello-img" src="img/megan/${data.some((r) => r.exam && r.exam.days <= 3) ? 'thumbs-up' : 'welcome'}.webp" alt="" width="96" height="96">
       <div>
         <h1>${greeting(now)}, ${esc(name)}!</h1>
         <p class="muted">${esc(SITE.school)} · ${new Date(now).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}${totalDue ? ` · ${totalDue} card${totalDue === 1 ? '' : 's'} due across your classes` : ''}</p>
@@ -66,11 +66,11 @@ function render() {
         ${today.slice(0, 6).map((it) => {
           const c = courseById(it.courseId);
           return `<li><a href="${esc(linkTo(c, it.href))}" style="--c:${c.color}">
-            <span class="today-emoji" aria-hidden="true">${c.emoji}</span>
+            ${c.avatar ? `<img class="today-avatar" src="${esc(c.avatar)}" alt="" width="44" height="44">` : `<span class="today-emoji" aria-hidden="true">${c.emoji}</span>`}
             <span><b>${esc(c.name)}</b><br><span class="muted">${esc(it.text)}</span></span>
             <span class="go" aria-hidden="true">›</span></a></li>`;
         }).join('')}
-      </ol>` : `<div class="all-done"><img src="img/megan/coffee.webp" alt="" width="72" height="72"><p>You're all caught up. Nothing is due right now. Nice work!</p></div>`}
+      </ol>` : `<div class="all-done"><img src="img/megan/caught-up.webp" alt="" width="64" height="96"><p>You're all caught up. Nothing is due right now. Nice work!</p></div>`}
     </section>
 
     <h2 class="section-h">Your classes</h2>
@@ -86,11 +86,15 @@ function render() {
   for (const b of document.querySelectorAll('[data-edit-exams]')) b.addEventListener('click', () => openExamEditor(b.dataset.editExams));
 }
 
+const icon = (course) => (course.icon
+  ? `<img class="emoji" src="${esc(course.icon)}" alt="" width="56" height="56">`
+  : `<span class="emoji" aria-hidden="true">${course.emoji}</span>`);
+
 function courseCard({ course, summary, exam }) {
   const codes = (course.codes || []).join(' / ');
   if (course.status !== 'live') {
     return `<article class="course planned" style="--c:${course.color}">
-      <header><span class="emoji" aria-hidden="true">${course.emoji}</span><div><h3>${esc(course.name)}</h3><p class="muted">${esc(codes)}</p></div></header>
+      <header>${icon(course)}<div><h3>${esc(course.name)}</h3><p class="muted">${esc(codes)}</p></div></header>
       <p class="soon">Coming soon</p>
     </article>`;
   }
@@ -99,7 +103,7 @@ function courseCard({ course, summary, exam }) {
   const pct = course.lessonCount ? Math.min(100, Math.round((100 * s.lessonsDone) / course.lessonCount)) : null;
   return `<article class="course" style="--c:${course.color}">
     <a class="course-main" href="${esc(course.url)}">
-      <header><span class="emoji" aria-hidden="true">${course.emoji}</span><div><h3>${esc(course.name)}</h3><p class="muted">${esc(codes)}</p></div></header>
+      <header>${icon(course)}<div><h3>${esc(course.name)}</h3><p class="muted">${esc(codes)}</p></div></header>
       ${pct !== null ? `<div class="bar" role="img" aria-label="${s.lessonsDone} of ${course.lessonCount} lessons done"><span style="width:${pct}%"></span></div>
       <p class="muted small">${s.lessonsDone} of ${course.lessonCount} lessons done · ${when}</p>`
         : `<p class="muted small">${s.lessonsDone} lessons done · ${when}</p>`}
