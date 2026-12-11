@@ -1,0 +1,11 @@
+{
+  "name": "megan-study-hub",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "One home page for all of Megan's course tutors. Static PWA, no build step.",
+  "scripts": {
+    "test": "node test/validate.js && node test/summary.test.js",
+    "start": "python3 -m http.server 8080"
+  }
+}
