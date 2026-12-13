@@ -5,6 +5,8 @@
 import { COURSES, SITE } from './courses.js';
 import { summarize, nextExam, whenText, agoText, studyToday } from './summary.js';
 import { demoStorage } from './demo.js';
+import * as profiles from './profiles.js';
+import { renderWho } from './who.js';
 
 const HUB_KEY = 'study-hub-v1';
 const $ = (s, el = document) => el.querySelector(s);
@@ -18,12 +20,17 @@ function readRaw(key) {
   try { return storage.getItem(key); } catch { return null; }
 }
 
+// Who's studying. Several people can share a device; each has their own progress in every app
+// (see js/profiles.js). Demo mode skips this and shows the made-up data as one person.
+let me = null;
+const keyFor = (base) => (demo ? base : profiles.userKey(base, me));
+
 function loadHub() {
-  try { return { exams: {}, ...(JSON.parse(readRaw(HUB_KEY)) || {}) }; } catch { return { exams: {} }; }
+  try { return { exams: {}, ...(JSON.parse(readRaw(keyFor(HUB_KEY))) || {}) }; } catch { return { exams: {} }; }
 }
-let hub = loadHub();
+let hub = { exams: {} };
 function saveHub() {
-  try { storage.setItem(HUB_KEY, JSON.stringify(hub)); } catch { /* storage blocked */ }
+  try { storage.setItem(keyFor(HUB_KEY), JSON.stringify(hub)); } catch { /* storage blocked */ }
 }
 
 const examsFor = (course) => hub.exams[course.id] || course.exams || [];
@@ -32,7 +39,7 @@ const linkTo = (course, href) => course.url + (href || '');
 
 function rows(now) {
   return COURSES.map((course) => {
-    const summary = course.status === 'live' ? summarize(course, readRaw(course.storageKey), now) : null;
+    const summary = course.status === 'live' ? summarize(course, readRaw(keyFor(course.storageKey)), now) : null;
     return { course, summary, exam: nextExam(examsFor(course), now) };
   });
 }
@@ -43,10 +50,12 @@ function greeting(now) {
 }
 
 function render() {
+  if (!me && !demo) return;
   document.title = SITE.title;
   const now = Date.now();
   const data = rows(now);
-  const name = data.map((r) => r.summary && r.summary.name).find(Boolean) || SITE.student;
+  const name = (me && me.name) || data.map((r) => r.summary && r.summary.name).find(Boolean) || SITE.student;
+  const others = demo ? 0 : profiles.loadProfiles(storage).users.length - 1;
   const today = studyToday(data, now);
   const totalDue = data.reduce((a, r) => a + (r.summary ? r.summary.cardsDue : 0), 0);
 
@@ -56,6 +65,7 @@ function render() {
       <img class="hello-img" src="img/megan/wave.webp" alt="" width="96" height="96">
       <div>
         <h1>${greeting(now)}, ${esc(name)}!</h1>
+        ${demo ? '' : `<p class="small"><button class="link-btn" id="switch-person">${others > 0 ? 'Not you? Switch person' : '+ Add another person'}</button></p>`}
         <p class="muted">${esc(SITE.school)} · ${new Date(now).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}${totalDue ? ` · ${totalDue} card${totalDue === 1 ? '' : 's'} due across your classes` : ''}</p>
       </div>
     </section>
@@ -78,11 +88,12 @@ function render() {
       ${data.map(courseCard).join('')}
     </section>
 
-    <p class="footnote muted">Progress is saved on this device by each class app. To move it to a new phone or laptop,
+    <p class="footnote muted">Progress is saved on this device by each class app, separately for each person. To move it to a new phone or laptop,
     use Backup under <b>Me</b> in each app. If you added a class app to your home screen on an iPhone, its progress
     may not show here; open the class from this page instead.</p>
   `;
 
+  $('#switch-person')?.addEventListener('click', () => { profiles.signOut(storage); showWho(); });
   for (const b of document.querySelectorAll('[data-edit-exams]')) b.addEventListener('click', () => openExamEditor(b.dataset.editExams));
 }
 
@@ -148,10 +159,35 @@ function openExamEditor(id) {
   dlg.showModal();
 }
 
-render();
+function showWho() {
+  me = null;
+  const main = $('#main');
+  renderWho(main, {
+    storage,
+    title: `${SITE.title}.`,
+    onDone: (u) => { main.onclick = main.onsubmit = null; me = u; hub = loadHub(); render(); },
+  });
+}
+
+// Someone may have switched person in a class app or another tab.
+function syncPerson() {
+  if (demo) return;
+  const cur = profiles.currentUser(profiles.loadProfiles(storage));
+  if (!cur) { if (me) showWho(); return; }
+  if (!me || me.id !== cur.id || me.name !== cur.name) { me = cur; }
+  hub = loadHub();
+  render();
+}
+
+if (demo) { hub = loadHub(); render(); }
+else {
+  const p = profiles.ensureProfiles(storage, [HUB_KEY, ...COURSES.filter((c) => c.storageKey).map((c) => c.storageKey)], SITE.student);
+  me = profiles.currentUser(p);
+  if (me) { hub = loadHub(); render(); } else showWho();
+}
 // Refresh when she comes back to this tab after studying in a course app.
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { hub = loadHub(); render(); } });
-window.addEventListener('storage', () => { hub = loadHub(); render(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncPerson(); });
+window.addEventListener('storage', syncPerson);
 
 if ('serviceWorker' in navigator && !demo && location.protocol === 'https:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});
