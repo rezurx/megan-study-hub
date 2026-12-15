@@ -18,7 +18,7 @@ export const PROFILES_KEY = 'study-profiles-v1';
 
 // Every progress key used by an app on this site, so removing a person clears them all.
 // Add a new course app's key here (in every copy of this file) when it starts using profiles.
-export const APP_KEYS = ['study-hub-v1', 'ap-tutor-v1', 'chem-tutor-v1'];
+export const APP_KEYS = ['study-hub-v1', 'ap-tutor-v1', 'chem-tutor-v1', 'soc-tutor-v1', 'comm-tutor-v1'];
 const MAX_NAME = 30;
 
 const empty = () => ({ users: [], current: null });
