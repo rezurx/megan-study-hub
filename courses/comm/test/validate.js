@@ -96,6 +96,14 @@ for (const t of TESTS) for (const u of t.units) if (!unitIds.has(u)) fail(`${t.n
 const tested = new Set(TESTS.flatMap((t) => t.units));
 for (const u of unitIds) if (!tested.has(u)) fail(`unit ${u} is not in any test`);
 for (const [k, v] of Object.entries(COURSE_INFO)) checkText(`COURSE_INFO.${k}`, v);
+// The hub's progress bar uses lessonCount from js/courses.js; keep it in step with the content.
+{
+  const { COURSES: HUB } = await import('../../../js/courses.js');
+  const entry = HUB.find((c) => c.storageKey === 'comm-tutor-v1');
+  const lessons = COURSES.flatMap((c) => c.units).reduce((n, u) => n + (u.data?.lessons.length || 0), 0);
+  if (!entry) fail('hub js/courses.js has no entry with storageKey comm-tutor-v1');
+  else if (entry.lessonCount !== lessons) fail(`hub lessonCount for comm is ${entry.lessonCount}, content has ${lessons} lessons`);
+}
 for (const p of SPEECH_PRESETS) if (!(p.min >= 0 && p.max > p.min)) fail(`speech preset ${p.id}: bad min/max`);
 
 // Outline builder output
