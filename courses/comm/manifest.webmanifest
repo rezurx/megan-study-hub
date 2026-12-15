@@ -1,0 +1,15 @@
+{
+  "name": "Comm Tutor",
+  "short_name": "Comm Tutor",
+  "description": "Fundamentals of Communication explained at any depth, with a speech lab.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fcf7f9",
+  "theme_color": "#be185d",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
