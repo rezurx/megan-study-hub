@@ -25,7 +25,7 @@ for (const [i, c] of COURSES.entries()) {
   for (const e of c.exams || []) if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date || '')) fail(`${where}: exam date ${e.date} is not YYYY-MM-DD`);
   if (c.status === 'live') {
     // Same site as the hub, or the hub cannot read saved progress.
-    if (!/^https:\/\/rezurx\.github\.io\/[\w.-]+\/$/.test(c.url || '')) fail(`${where}: url must be https://rezurx.github.io/<repo>/ (same site as the hub)`);
+    if (!/^https:\/\/rezurx\.github\.io\/[\w.-]+\/([\w.-]+\/)*$/.test(c.url || '')) fail(`${where}: url must be https://rezurx.github.io/<repo>/ or a folder inside it (same site as the hub)`);
     if (!c.storageKey) fail(`${where}: live course needs storageKey`);
     if (keys.has(c.storageKey)) fail(`${where}: storageKey already used by another course`);
     keys.add(c.storageKey);

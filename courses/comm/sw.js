@@ -1,0 +1,44 @@
+// Offline support for the Comm Tutor: cache the app shell and content, network first for code and
+// lessons (so updates show on the next open), cache first for pictures.
+// Scoped to this folder. Cache names start with 'comm-tutor-' and only those are ever deleted, so
+// the hub and the other course apps on this site keep their own caches.
+const VERSION = 'comm-tutor-v1';
+const PREFIX = 'comm-tutor-';
+const ASSETS = [
+  './', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icons/icon.webp', 'icons/icon-192.png', 'icons/icon-512.png',
+  'img/megan/wave.webp', 'img/megan/coffee.webp', 'img/megan/face.webp', 'img/megan/portrait.webp',
+  'img/megan/presenter.webp', 'img/megan/thumbs-up.webp', 'img/megan/caught-up.webp',
+  'content/kit.js', 'content/channels.js', 'content/conflict.js', 'content/contexts.js', 'content/delivery.js', 'content/groups.js',
+  'content/intercultural.js', 'content/interpersonal.js', 'content/listening.js', 'content/media.js',
+  'content/nonverbal.js', 'content/organizational.js', 'content/research.js', 'content/self.js',
+  'content/speechtypes.js', 'content/verbal.js',
+  'js/app.js', 'js/catalog.js', 'js/fresh.js', 'js/speech.js', 'js/speechlab.js', 'js/store.js',
+  '../../js/profiles.js', '../../js/who.js',
+];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ASSETS.map((a) => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  const url = new URL(e.request.url);
+  const cacheFirst = url.pathname.includes('/img/') || url.pathname.includes('/icons/');
+  e.respondWith(
+    caches.open(VERSION).then(async (cache) => {
+      const network = fetch(e.request, { cache: 'no-cache' }).then((res) => {
+        if (res.status === 200) cache.put(e.request, res.clone()).catch(() => {});
+        return res;
+      });
+      if (cacheFirst) {
+        const cached = await cache.match(e.request, { ignoreSearch: true });
+        if (cached) { network.catch(() => {}); return cached; }
+      }
+      return network.catch(async () => (await cache.match(e.request, { ignoreSearch: true })) || Response.error());
+    })
+  );
+});
