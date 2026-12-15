@@ -11,8 +11,8 @@ Try it with made-up progress: https://rezurx.github.io/megan-study-hub/?demo
 |---|---|---|
 | Anatomy & Physiology (BIOL 2010 / 2020) | [rezurx/Anatomy-Physiology](https://github.com/rezurx/Anatomy-Physiology) | Live |
 | Chemistry (CHEM 1030) | [rezurx/chemistry](https://github.com/rezurx/chemistry) | Live |
-| Sociology | not built yet | Coming soon |
-| Fundamentals of Communication | not built yet | Coming soon |
+| Sociology (SOCI 1010) | [courses/soc](courses/soc) in this repo | Live |
+| Fundamentals of Communication (COMM 2025) | [courses/comm](courses/comm) in this repo | Live |
 
 ## How it gets her progress
 

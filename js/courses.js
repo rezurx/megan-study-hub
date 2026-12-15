@@ -62,7 +62,12 @@ export const COURSES = [
     codes: ['SOCI 1010'],
     emoji: '🧑‍🤝‍🧑',
     color: '#b45309',
-    status: 'planned',
+    status: 'live',
+    url: 'https://rezurx.github.io/megan-study-hub/courses/soc/',
+    storageKey: 'soc-tutor-v1',
+    format: 'tutor-v1',
+    lessonCount: 39,
+    links: { review: '#/review', quiz: '#/quiz', exams: '#/exams' },
     exams: [],
   },
   {
