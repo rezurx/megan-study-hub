@@ -71,7 +71,12 @@ export const COURSES = [
     codes: ['COMM 2025'],
     emoji: '🎤',
     color: '#be185d',
-    status: 'planned',
+    status: 'live',
+    url: 'https://rezurx.github.io/megan-study-hub/courses/comm/',
+    storageKey: 'comm-tutor-v1',
+    format: 'tutor-v1',
+    lessonCount: 30,
+    links: { review: '#/review', quiz: '#/quiz', exams: '#/exams' },
     exams: [],
   },
 ];
