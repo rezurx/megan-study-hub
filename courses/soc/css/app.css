@@ -333,3 +333,5 @@ details.card > summary { cursor: pointer; font-weight: 600; }
 
 /* Who's studying screen: hide the app chrome until someone is picked. */
 body.who-mode .tabbar, body.who-mode .depth { display: none; }
+.who-table td:first-child { width: 34%; }
+.audio-ep { border-top: 1px solid var(--line); padding: 8px 0; } .audio-ep summary { cursor: pointer; } .audio-ep audio { margin-top: 8px; }

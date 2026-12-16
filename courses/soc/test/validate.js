@@ -14,7 +14,7 @@ function checkText(where, s) {
   else if (EM_DASH.test(s)) fail(`${where}: contains an em dash`);
 }
 
-let units = 0, sections = 0, cards = 0, questions = 0, terms = 0, apply = 0;
+let units = 0, sections = 0, cards = 0, questions = 0, terms = 0, apply = 0, whoCount = 0;
 const unitIds = new Set();
 for (const course of COURSES) {
   for (const unit of course.units) {
@@ -89,6 +89,14 @@ for (const course of COURSES) {
       if (!sectionIds.has(k)) fail(`spicy: unknown section ${k}`);
       checkText(`spicy ${k}`, v);
     }
+    // "Who said it?" entries: [name, idea, lessonId]
+    for (const w of d.who || []) {
+      if (!Array.isArray(w) || w.length !== 3) { fail(`${unit.id}: who entry must be [name, idea, lesson]`); continue; }
+      checkText(`${unit.id} who name`, w[0]);
+      checkText(`${unit.id} who idea`, w[1]);
+      if (!lessonIds.has(w[2])) fail(`${unit.id}: who entry ${w[0]} has unknown lesson ${w[2]}`);
+      whoCount++;
+    }
     // Every lesson should have questions at several levels.
     for (const l of d.lessons) {
       const levels = new Set(d.questions.filter((q) => q.lesson === l.id).map((q) => q.level));
@@ -98,7 +106,7 @@ for (const course of COURSES) {
 }
 for (const t of TESTS) for (const u of t.units) if (!unitIds.has(u)) fail(`${t.name}: unknown unit ${u}`);
 
-console.log(`Checked ${units} unit(s), ${sections} sections x ${LEVELS.length} levels, ${cards} flashcards, ${questions} questions (${apply} scenario), ${terms} glossary terms.`);
+console.log(`Checked ${units} unit(s), ${sections} sections x ${LEVELS.length} levels, ${cards} flashcards, ${questions} questions (${apply} scenario), ${terms} glossary terms, ${whoCount} theorist entries.`);
 if (errors) { console.error(`${errors} problem(s) found.`); process.exit(1); }
 console.log('✔ Content OK');
 
@@ -124,3 +132,28 @@ const lessons = COURSES.flatMap((c) => c.units).reduce((n, u) => n + (u.data ? u
 if (!hubEntry) { console.error('✘ js/courses.js has no course with storageKey soc-tutor-v1'); process.exit(1); }
 if (hubEntry.lessonCount !== lessons) { console.error(`✘ js/courses.js lessonCount for soc is ${hubEntry.lessonCount}, but the app has ${lessons} lessons`); process.exit(1); }
 console.log(`✔ Hub lesson count matches (${lessons})`);
+
+// Generated "Who said it?" questions: unique ids, answer at index 0, four distinct choices.
+{
+  const { allUnits, whoQuestions } = await import('../js/catalog.js');
+  let whoErr = 0;
+  for (const u of allUnits().filter((x) => x.data)) {
+    const ids = new Set((u.data.questions || []).map((q) => q.id));
+    for (const q of whoQuestions(u)) {
+      if (ids.has(q.id)) { whoErr++; console.error(`✘ ${u.id}/${q.id}: duplicate who question id`); }
+      ids.add(q.id);
+      if (new Set(q.choices).size !== 4) { whoErr++; console.error(`✘ ${u.id}/${q.id}: needs 4 distinct choices`); }
+    }
+  }
+  if (whoErr) process.exit(1);
+  console.log('✔ Who said it? questions OK');
+}
+
+// Audio review episodes listed in catalog AUDIO must exist.
+{
+  const { AUDIO } = await import('../js/catalog.js');
+  const { existsSync: ex } = await import('node:fs');
+  const missing = AUDIO.flatMap((a) => [a.file, a.script]).filter((f) => !ex(new URL('../' + f, import.meta.url)));
+  if (missing.length) { console.error('✘ Missing audio files: ' + missing.join(', ')); process.exit(1); }
+  console.log(`✔ ${AUDIO.length} audio episodes present`);
+}

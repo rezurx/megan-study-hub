@@ -1,4 +1,4 @@
-import { APP_NAME, ABOUT, TESTS_NOTE, LEVELS, COURSES, TEXTBOOKS, DEFAULT_BOOK, TESTS, allUnits, findUnit, findLesson, readyUnits, unitCards, unitQuestions, everyCard, everyQuestion } from './catalog.js';
+import { APP_NAME, ABOUT, TESTS_NOTE, AUDIO, AUDIO_VERSION, LEVELS, COURSES, TEXTBOOKS, DEFAULT_BOOK, TESTS, allUnits, findUnit, findLesson, readyUnits, unitCards, unitQuestions, everyCard, everyQuestion, everyTheorist } from './catalog.js';
 import * as store from './store.js';
 // Profiles come straight from the hub (same site, shared storage), so there is no copy to drift.
 import * as profiles from '../../../js/profiles.js';
@@ -122,6 +122,19 @@ function roadToRN() {
   return { steps, reached, mast };
 }
 
+function audioHTML() {
+  if (!AUDIO.length) return '';
+  const v = `?v=${AUDIO_VERSION}`;
+  return `<section class="card">
+      <h2>🚗 Drive-time audio review</h2>
+      <p class="small">About 11 minutes each, four chapters per episode. Questions with a pause to answer out loud, then the answer. Safe to play while driving.</p>
+      ${AUDIO.map((a) => `<details class="audio-ep"><summary><b>Episode ${a.n}: ${esc(a.title)}</b> <span class="small muted">${esc(a.blurb)}</span></summary>
+        <audio controls preload="none" src="${a.file}${v}" style="width:100%"></audio>
+        <p class="small"><a href="${a.file}${v}" download>Download MP3</a> · <a href="${a.script}" target="_blank" rel="noopener">Read the script</a></p>
+      </details>`).join('')}
+    </section>`;
+}
+
 function roadHTML() {
   const { steps, reached } = roadToRN();
   const n = studentName();
@@ -182,6 +195,7 @@ const routes = [
   [/^#\/quiz\/run$/, viewQuizRun],
   [/^#\/search$/, viewSearch],
   [/^#\/glossary\/([\w-]+)$/, viewGlossary],
+  [/^#\/theorists(?:\/([\w-]+))?$/, viewTheorists],
   [/^#\/exams$/, viewExams],
   [/^#\/exam\/run$/, viewExamRun],
   [/^#\/settings$/, viewSettings],
@@ -248,6 +262,7 @@ function viewHome() {
       </div>
       <p class="small">Current depth: <b>${levelName(s.depth)}</b>. <a href="#/levels">What do the levels mean?</a></p>
     </section>
+    ${audioHTML()}
     ${roadHTML()}
     <h2>Practice like it's exam day</h2>
     ${practiceLinksHTML()}
@@ -297,6 +312,7 @@ function viewUnit(id) {
       <a class="btn primary" href="#/cards/${u.id}">🃏 Flashcards</a>
       <a class="btn" href="#/quiz?unit=${u.id}" data-quiz-unit="${u.id}">✅ Unit quiz</a>
       <a class="btn" href="#/glossary/${u.id}">🔊 Terms &amp; pronunciation</a>
+      ${(u.data.who || []).length ? `<a class="btn" href="#/theorists/${u.id}">📇 Theorists</a>` : ''}
     </div>
     <h2>Lessons</h2>
     <ol class="lesson-list">
@@ -515,6 +531,7 @@ function quizPool() {
   if (quizSetup.mode === 'mine') qs = qs.filter((q) => q.level <= depth && q.level >= Math.max(1, depth - 2));
   if (quizSetup.only === 'missed') qs = qs.filter((q) => store.questionState(q.key)?.lastCorrect === false);
   if (quizSetup.only === 'apply') qs = qs.filter((q) => q.tags.includes('apply'));
+  if (quizSetup.only === 'who') qs = qs.filter((q) => q.tags.includes('who'));
   return qs;
 }
 
@@ -538,6 +555,7 @@ function viewQuizSetup() {
         <select id="q-only">
           <option value="any" ${quizSetup.only === 'any' ? 'selected' : ''}>Any</option>
           <option value="apply" ${quizSetup.only === 'apply' ? 'selected' : ''}>Apply it: real-life scenarios</option>
+          <option value="who" ${quizSetup.only === 'who' ? 'selected' : ''}>Who said it? Theorists and their ideas</option>
           <option value="missed" ${quizSetup.only === 'missed' ? 'selected' : ''}>Only ones I missed</option>
         </select></div>
       <div class="field"><label for="q-count">Number of questions</label>
@@ -649,17 +667,38 @@ function viewQuizResults() {
 // ---------- Practice hub: mock exams and scenario quizzes ----------
 function practiceLinksHTML() {
   const apply = everyQuestion().filter((q) => q.tags.includes('apply')).length;
+  const theorists = new Set(everyTheorist().map((t) => t.name)).size;
   return `<div class="grid practice-grid">
     <a class="card practice-card" href="#/exams"><span class="pc-icon">⏱️</span><h3>Mock tests</h3><p class="small muted">Timed practice tests, a final and chapter exams.</p></a>
     <a class="card practice-card" href="#/quiz" data-apply><span class="pc-icon">🎯</span><h3>Apply it</h3><p class="small muted">${apply} real-life scenarios: which theory, concept or method fits?</p></a>
+    <a class="card practice-card" href="#/quiz" data-who><span class="pc-icon">🗣️</span><h3>Who said it?</h3><p class="small muted">Match ${theorists} theorists to their big ideas. Tests love these.</p></a>
+    <a class="card practice-card" href="#/theorists"><span class="pc-icon">📇</span><h3>Theorist cheat sheet</h3><p class="small muted">Every name and idea, chapter by chapter, on one page.</p></a>
   </div>`;
 }
 document.addEventListener('click', (e) => {
-  if (!e.target.closest('[data-apply]')) return;
+  const card = e.target.closest('[data-apply], [data-who]');
+  if (!card) return;
   e.preventDefault();
-  quizSetup = { ...quizSetup, scope: 'all', mode: 'all', only: 'apply' };
+  const unit = card.dataset.who;
+  quizSetup = { ...quizSetup, scope: unit ? `unit:${unit}` : 'all', mode: 'all', only: card.hasAttribute('data-who') ? 'who' : 'apply' };
   startQuiz();
 });
+
+// ---------- Theorist cheat sheet ----------
+function viewTheorists(unitId) {
+  const units = readyUnits().filter((u) => (u.data.who || []).length && (!unitId || u.id === unitId));
+  const lessonTitle = (u, id) => u.data.lessons.find((l) => l.id === id)?.title || '';
+  main.innerHTML = `
+    ${unitId && units[0] ? `<p class="crumbs"><a href="#/unit/${units[0].id}">${esc(units[0].title)}</a> / Theorists</p>` : ''}
+    <h1>📇 Theorist cheat sheet</h1>
+    <p class="small muted">Sociology tests often name a theorist and ask for the idea, or describe the idea and ask who said it. ${unitId ? '<a href="#/theorists">See every chapter</a>.' : ''}</p>
+    <div class="row"><a class="btn" href="#/quiz" data-who="${unitId || ''}">🗣️ Quiz me: Who said it?</a></div>
+    ${units.map((u) => `
+      <h2>${esc(u.title)}</h2>
+      <table class="who-table"><tr><th>Who</th><th>Known for</th></tr>
+      ${u.data.who.map(([name, idea, lesson]) => `<tr><td><b>${esc(name)}</b></td><td>${esc(idea)}<br><a class="small muted" href="#/lesson/${u.id}/${lesson}">${esc(lessonTitle(u, lesson))}</a></td></tr>`).join('')}
+      </table>`).join('')}`;
+}
 
 function examBlueprints() {
   const list = TESTS.map((t) => {
@@ -674,7 +713,8 @@ function examBlueprints() {
 
 function buildExam(bp) {
   // Mock tests stay at the textbook's level: High school and College questions, no Expert extras.
-  const examLevel = (q) => q.level >= 2 && q.level <= 3;
+  // Levels 2-3 only; of the generated theorist questions, mocks use just the "Who is known for...?" form.
+  const examLevel = (q) => q.level >= 2 && q.level <= 3 && !(q.tags.includes('who') && q.level === 3);
   const groups = bp.units.map((id) => unitQuestions(findUnit(id)).filter(examLevel).map((q) => ({ ...q, section: id })));
   const qs = shuffle(spreadFresh(groups, bp.n, seenState));
   return { bp, qs: qs.map((q) => ({ ...q, order: shuffle(q.choices.map((_, i) => i)) })), ans: qs.map(() => new Set()), flags: new Set(), i: 0, endAt: Date.now() + bp.mins * 60000, done: false };
