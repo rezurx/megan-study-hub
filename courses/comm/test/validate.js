@@ -1,7 +1,7 @@
 // Validates every Comm Tutor unit: structure, four depth levels, question answers, ids, pool sizes,
 // style rules, speech lab config, and that the service worker precaches every app file.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
-import { COURSES, LEVELS, TESTS, TEXTBOOKS, COURSE_INFO, SPEECH_PRESETS } from '../js/catalog.js';
+import { COURSES, LEVELS, TESTS, TEXTBOOKS, COURSE_INFO, SPEECH_PRESETS, AUDIO_REVIEWS } from '../js/catalog.js';
 
 let errors = 0;
 const fail = (msg) => { errors++; console.error('✘ ' + msg); };
@@ -129,6 +129,12 @@ for (const m of sw.matchAll(/'((?:\.\.\/)*[\w./-]+\.(?:js|css|webp|png|html|webm
 const app = readFileSync(here('../js/app.js'), 'utf8');
 if (!app.includes("'../../../js/profiles.js'") || !existsSync(here('../../../js/profiles.js'))) fail('app.js must import the hub\'s js/profiles.js');
 if (/\u2014/.test(app + readFileSync(here('../js/speechlab.js'), 'utf8'))) fail('em dash in app code');
+// Audio reviews: every listed MP3 and script must exist, and scripts follow the no em dash rule.
+for (const a of AUDIO_REVIEWS) {
+  if (!existsSync(here(`../${a.file}`))) fail(`audio review missing: ${a.file}`);
+  if (!existsSync(here(`../${a.script}`))) fail(`audio script missing: ${a.script}`);
+  else if (/\u2014/.test(readFileSync(here(`../${a.script}`), 'utf8'))) fail(`em dash in ${a.script}`);
+}
 
 if (errors) { console.error(`${errors} problem(s) found.`); process.exit(1); }
 console.log('✔ Content OK');

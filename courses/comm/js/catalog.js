@@ -58,6 +58,14 @@ export const TESTS = [
   { n: 3, name: 'Test 3', units: ['conflict', 'media', 'delivery', 'speechtypes', 'research'] },
 ];
 
+// Drive-time audio reviews (ElevenLabs voice "Bella"). Bump v when a file is re-recorded.
+// Unit groupings follow TESTS, so re-record if the syllabus changes the test coverage.
+export const AUDIO_REVIEWS = [
+  { title: 'Test 1 review', covers: 'Units 1 to 5: messages, the self, contexts and identity, verbal and nonverbal.', file: 'audio/test1-review.mp3', script: 'audio/test1-review-script.md', v: 1 },
+  { title: 'Test 2 review', covers: 'Units 6 to 10: listening, relationships, groups, culture and organizations.', file: 'audio/test2-review.mp3', script: 'audio/test2-review-script.md', v: 1 },
+  { title: 'Test 3 review', covers: 'Units 11 to 15: conflict, new media, delivery, persuasion, research and style.', file: 'audio/test3-review.mp3', script: 'audio/test3-review-script.md', v: 1 },
+];
+
 export const COURSES = [
   {
     id: 'comm2025',

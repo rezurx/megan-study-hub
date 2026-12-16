@@ -22,12 +22,13 @@ self.addEventListener('install', (e) => {
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== VERSION && k !== AUDIO_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   const url = new URL(e.request.url);
+  if (url.pathname.includes('/audio/') && url.pathname.endsWith('.mp3')) { e.respondWith(audio(e.request, url)); return; }
   const cacheFirst = url.pathname.includes('/img/') || url.pathname.includes('/icons/');
   e.respondWith(
     caches.open(VERSION).then(async (cache) => {
@@ -43,3 +44,29 @@ self.addEventListener('fetch', (e) => {
     })
   );
 });
+
+// Audio reviews: cache whole files on first play (kept across app updates), and answer Safari's
+// byte-range requests with a 206 so the reviews play offline on iPhone.
+const AUDIO_CACHE = 'comm-tutor-audio';
+async function audio(request, url) {
+  const cache = await caches.open(AUDIO_CACHE);
+  const key = url.origin + url.pathname + url.search;
+  let res = await cache.match(key);
+  if (!res) {
+    try {
+      res = await fetch(key);
+    } catch (err) { return Response.error(); }
+    if (res.status !== 200) return res;
+    await cache.put(key, res.clone()).catch(() => {});
+  }
+  const range = request.headers.get('range');
+  if (!range) return res;
+  const buf = await res.arrayBuffer();
+  const m = /bytes=(\d*)-(\d*)/.exec(range) || [];
+  const start = m[1] ? Number(m[1]) : 0;
+  const end = m[2] ? Math.min(Number(m[2]), buf.byteLength - 1) : buf.byteLength - 1;
+  return new Response(buf.slice(start, end + 1), {
+    status: 206,
+    headers: { 'Content-Type': 'audio/mpeg', 'Content-Range': `bytes ${start}-${end}/${buf.byteLength}`, 'Content-Length': String(end - start + 1), 'Accept-Ranges': 'bytes' },
+  });
+}

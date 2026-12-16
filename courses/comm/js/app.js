@@ -1,4 +1,4 @@
-import { LEVELS, COURSE_INFO, COURSES, TEXTBOOKS, DEFAULT_BOOK, TESTS, findUnit, findLesson, readyUnits, unitCards, unitQuestions, everyCard, everyQuestion } from './catalog.js';
+import { LEVELS, COURSE_INFO, COURSES, TEXTBOOKS, DEFAULT_BOOK, TESTS, AUDIO_REVIEWS, findUnit, findLesson, readyUnits, unitCards, unitQuestions, everyCard, everyQuestion } from './catalog.js';
 import * as store from './store.js';
 // Profiles are shared with the Study Hub and every course app: import the hub's own copy so there
 // is only one file to keep in step.
@@ -256,6 +256,7 @@ function viewHome() {
       </div>
       <p class="small">Current depth: <b>${levelName(s.depth)}</b>. <a href="#/levels">What do the levels mean?</a></p>
     </section>
+    ${audioHTML()}
     ${roadHTML()}
     <h2>Practice like it's exam day</h2>
     ${practiceLinksHTML()}
@@ -654,6 +655,20 @@ function viewQuizResults() {
 }
 
 // ---------- Practice hub: mock exams and the speech lab ----------
+// Drive-time audio reviews, one per test. Files and scripts live in audio/; the list is in catalog.js.
+function audioHTML() {
+  if (!AUDIO_REVIEWS.length) return '';
+  return `<section class="card">
+      <h2>🚗 Drive-time audio review</h2>
+      <p class="small">About 8 minutes per test. Questions with a pause to answer out loud, then the answer. Safe to play while driving.</p>
+      ${AUDIO_REVIEWS.map((a) => `
+        <h3>${esc(a.title)}</h3>
+        <p class="small">${esc(a.covers)}</p>
+        <audio controls preload="none" src="${a.file}?v=${a.v}" style="width:100%"></audio>
+        <p class="small"><a href="${a.file}?v=${a.v}" download>Download MP3</a> · <a href="${a.script}" target="_blank" rel="noopener">Read the script</a></p>`).join('')}
+    </section>`;
+}
+
 function practiceLinksHTML() {
   return `<div class="grid practice-grid">
     <a class="card practice-card" href="#/exams"><span class="pc-icon">⏱️</span><h3>Mock tests</h3><p class="small muted">Timed ${TESTS.map((t) => t.name).join(', ')}, the final and unit exams.</p></a>
