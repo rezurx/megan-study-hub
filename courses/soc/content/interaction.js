@@ -1,6 +1,7 @@
 // Unit 5: Social Interaction in Everyday Life (Benokraitis SOC 7e ch. 5; OpenStax 3e ch. 4).
 // Written fresh for this app at four depth levels. Nothing is copied from the textbook.
-import { mc, sata } from './helpers.js';
+import { mc, sata, extend } from './helpers.js';
+import more from './more/interaction.js';
 
 const structure = {
   id: 'structure',
@@ -170,7 +171,7 @@ const questions = [
   mc('e17', 'everyday', 3, 'A teacher believes a student is gifted, gives her extra attention, and the student\'s scores rise. Merton would call this a...', ['self-fulfilling prophecy', 'role exit', 'breaching experiment', 'status inconsistency'], 0, 'An expectation produced behavior that made it come true.', ['apply']),
 ];
 
-export default {
+export default extend({
   id: 'interaction',
   title: 'Social Interaction in Everyday Life',
   intro: 'The building blocks of social structure (statuses and roles), how we construct reality together, Goffman\'s dramaturgy, and the messages we send without words.',
@@ -188,4 +189,4 @@ export default {
     { term: 'proxemics', say: 'prok-SEE-miks', def: 'The study of how people use space.', lesson: 'everyday' },
     { term: 'Thomas theorem', say: 'TOM-us THEER-um', def: 'Situations defined as real are real in their consequences.', lesson: 'everyday' },
   ],
-};
+}, more);

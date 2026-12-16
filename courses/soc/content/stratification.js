@@ -1,6 +1,7 @@
 // Unit 8: Social Stratification, United States and Global (Benokraitis SOC 7e ch. 8; OpenStax 3e ch. 9 and 10).
 // Written fresh for this app at four depth levels. Nothing is copied from the textbook.
-import { mc, sata } from './helpers.js';
+import { mc, sata, extend } from './helpers.js';
+import more from './more/stratification.js';
 
 const systems = {
   id: 'systems',
@@ -223,7 +224,7 @@ const questions = [
   mc('g9', 'global', 4, 'Hochschild\'s "global care chains" describe...', ['women from poorer nations migrating to do care work in richer ones, leaving their own families in others\' care', 'supply chains for medical equipment', 'chains of hospitals owned by one company', 'the spread of fast food'], 0, 'Care work, including nursing, flows from poorer to richer countries.'),
 ];
 
-export default {
+export default extend({
   id: 'stratification',
   title: 'Social Stratification: United States and Global',
   intro: 'How societies rank people, why theorists disagree about inequality, class, wealth and poverty in the U.S., how people move up or down, and why some nations are rich and others poor.',
@@ -241,4 +242,4 @@ export default {
     { term: 'periphery', say: 'puh-RIF-uh-ree', def: 'Poor nations at the edge of the world economy.', lesson: 'global' },
     { term: 'neocolonialism', say: 'nee-oh-kuh-LOH-nee-uh-liz-um', def: 'Economic control without political rule.', lesson: 'global' },
   ],
-};
+}, more);

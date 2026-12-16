@@ -1,6 +1,7 @@
 // Unit 15: Population, Urbanization, and the Environment (Benokraitis SOC 7e ch. 15; OpenStax 3e ch. 20).
 // Written fresh for this app at four depth levels. Nothing is copied from the textbook.
-import { mc, sata } from './helpers.js';
+import { mc, sata, extend } from './helpers.js';
+import more from './more/population.js';
 
 const demography = {
   id: 'demography',
@@ -201,7 +202,7 @@ const questions = [
   mc('e10', 'environment', 4, 'Klinenberg found that two neighboring Chicago areas with similar poverty had very different heat wave death rates mainly because of...', ['differences in social infrastructure and street life', 'differences in average temperature', 'one area had a hospital', 'random chance'], 0, 'Social ties and active public spaces protected residents.'),
 ];
 
-export default {
+export default extend({
   id: 'population',
   title: 'Population, Urbanization, and the Environment',
   intro: 'How populations grow and shrink, Malthus and the demographic transition, how cities shape community, and why environmental harms fall hardest on the least powerful.',
@@ -218,4 +219,4 @@ export default {
     { term: 'gentrification', say: 'jen-trih-fih-KAY-shun', def: 'Wealthier residents displacing poorer ones.', lesson: 'urban' },
     { term: 'environmental justice', say: 'en-vy-run-MEN-tul JUS-tis', def: 'Fair distribution of environmental harms.', lesson: 'environment' },
   ],
-};
+}, more);

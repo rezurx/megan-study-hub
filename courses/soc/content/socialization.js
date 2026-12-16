@@ -1,6 +1,7 @@
 // Unit 4: Socialization (Benokraitis SOC 7e ch. 4; OpenStax 3e ch. 5).
 // Written fresh for this app at four depth levels. Nothing is copied from the textbook.
-import { mc, sata } from './helpers.js';
+import { mc, sata, extend } from './helpers.js';
+import more from './more/socialization.js';
 
 const nature = {
   id: 'nature',
@@ -219,7 +220,7 @@ const questions = [
   mc('a13', 'agents', 4, 'Glen Elder\'s life-course research emphasizes...', ['the timing of events, linked lives and historical context', 'only genetic influences', 'that childhood has no lasting effects', 'Freud\'s id and ego'], 0, 'Elder showed how historical events like the Great Depression shaped lives differently by age.'),
 ];
 
-export default {
+export default extend({
   id: 'socialization',
   title: 'Socialization',
   intro: 'How we become who we are: nature and nurture, the theorists who explained the self, the agents that teach us, and how socialization continues for life.',
@@ -237,4 +238,4 @@ export default {
     { term: 'anticipatory socialization', say: 'an-TIS-ih-puh-tor-ee soh-shuh-luh-ZAY-shun', def: 'Learning a role before taking it on.', lesson: 'agents' },
     { term: 'total institution', say: 'TOH-tul in-stih-TOO-shun', def: 'Goffman: a place that controls all of residents\' lives.', lesson: 'agents' },
   ],
-};
+}, more);

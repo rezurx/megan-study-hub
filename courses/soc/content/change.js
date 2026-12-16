@@ -1,7 +1,8 @@
 // Unit 16: Social Change: Collective Behavior, Social Movements, and Technology
 // (Benokraitis SOC 7e ch. 16; OpenStax 3e ch. 8 and 21).
 // Written fresh for this app at four depth levels. Nothing is copied from the textbook.
-import { mc, sata } from './helpers.js';
+import { mc, sata, extend } from './helpers.js';
+import more from './more/change.js';
 
 const collective = {
   id: 'collective',
@@ -204,7 +205,7 @@ const questions = [
   mc('t13', 'tech', 1, 'Smartphones changed how people talk, shop and date. New inventions can cause...', ['social change', 'nothing at all', 'a caste system', 'a folkway only'], 0, 'Technology is a powerful source of change.'),
 ];
 
-export default {
+export default extend({
   id: 'change',
   title: 'Social Change: Collective Behavior, Social Movements, and Technology',
   intro: 'Crowds, rumors, fads and panics, how social movements form and succeed, and how technology and other forces change society.',
@@ -221,4 +222,4 @@ export default {
     { term: 'technological determinism', say: 'tek-nuh-LOJ-ih-kul dih-TER-mih-niz-um', def: 'Technology drives social change.', lesson: 'tech' },
     { term: 'digital divide', say: 'DIJ-ih-tul dih-VYDE', def: 'Unequal access to digital technology.', lesson: 'tech' },
   ],
-};
+}, more);

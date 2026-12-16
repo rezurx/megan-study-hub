@@ -1,6 +1,7 @@
 // Unit 2: Examining Our Social World, sociological research (Benokraitis SOC 7e ch. 2; OpenStax 3e ch. 2).
 // Written fresh for this app at four depth levels. Nothing is copied from the textbook.
-import { mc, sata } from './helpers.js';
+import { mc, sata, extend } from './helpers.js';
+import more from './more/research.js';
 
 const science = {
   id: 'science',
@@ -233,7 +234,7 @@ const questions = [
   mc('e9', 'ethics', 2, 'Which study is famous for ethics problems because the researcher secretly observed men and tracked them to their homes?', ['Humphreys\'s Tearoom Trade', 'Du Bois\'s Philadelphia Negro', 'the Hawthorne studies', 'the U.S. Census'], 0, 'Tearoom Trade used covert observation and tracing without consent.'),
 ];
 
-export default {
+export default extend({
   id: 'research',
   title: 'Examining Our Social World',
   intro: 'How sociologists know what they know: the scientific method, variables and causation, the main research methods, and the ethics of studying people.',
@@ -251,4 +252,4 @@ export default {
     { term: 'informed consent', say: 'in-FORMD kun-SENT', def: 'Agreeing to take part after learning the risks.', lesson: 'ethics' },
     { term: 'Tuskegee', say: 'tus-KEE-gee', def: 'Site of the 1932 to 1972 syphilis study that violated research ethics.', lesson: 'ethics' },
   ],
-};
+}, more);

@@ -1,6 +1,7 @@
 // Unit 12: Families and Aging (Benokraitis SOC 7e ch. 12; OpenStax 3e ch. 13 and 14).
 // Written fresh for this app at four depth levels. Nothing is copied from the textbook.
-import { mc, sata } from './helpers.js';
+import { mc, sata, extend } from './helpers.js';
+import more from './more/families.js';
 
 const families = {
   id: 'fam',
@@ -188,7 +189,7 @@ const questions = [
   mc('a14', 'aging', 4, 'Carstensen\'s socioemotional selectivity theory explains that older adults...', ['focus on emotionally meaningful relationships as time horizons shorten', 'withdraw from all relationships', 'prefer meeting many new acquaintances', 'are always less happy than young adults'], 0, 'This helps explain higher emotional well-being in later life.'),
 ];
 
-export default {
+export default extend({
   id: 'families',
   title: 'Families and Aging',
   intro: 'The many forms families take, what theories say families do, how American families are changing, and the sociology of growing older and dying.',
@@ -207,4 +208,4 @@ export default {
     { term: 'Kübler-Ross', say: 'KOOB-ler ROSS', def: 'Elisabeth Kübler-Ross, who described stages of dying.', lesson: 'aging' },
     { term: 'hospice', say: 'HOS-pis', def: 'Comfort-focused end-of-life care.', lesson: 'aging' },
   ],
-};
+}, more);

@@ -1,6 +1,7 @@
 // Unit 9: Gender and Sexuality (Benokraitis SOC 7e ch. 9; OpenStax 3e ch. 12).
 // Written fresh for this app at four depth levels. Nothing is copied from the textbook.
-import { mc, sata } from './helpers.js';
+import { mc, sata, extend } from './helpers.js';
+import more from './more/gender.js';
 
 const genderBasics = {
   id: 'basics',
@@ -179,7 +180,7 @@ const questions = [
   mc('x9', 'sexuality', 2, 'Sexual orientation and gender identity are...', ['separate concepts', 'the same thing', 'both biological sex', 'both gender roles'], 0, 'Orientation is about attraction; gender identity is about one\'s sense of self.'),
 ];
 
-export default {
+export default extend({
   id: 'gender',
   title: 'Gender and Sexuality',
   intro: 'The difference between sex and gender, how we learn gender, gaps between women and men at work and home, feminism, and how norms about sexuality have changed.',
@@ -196,4 +197,4 @@ export default {
     { term: 'Obergefell', say: 'OH-ber-guh-fel', def: 'The 2015 case legalizing same-sex marriage.', lesson: 'sexuality' },
     { term: 'Kinsey', say: 'KIN-zee', def: 'Alfred Kinsey, who described orientation as a continuum.', lesson: 'sexuality' },
   ],
-};
+}, more);

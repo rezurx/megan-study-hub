@@ -1,6 +1,7 @@
 // Unit 11: The Economy and Politics (Benokraitis SOC 7e ch. 11; OpenStax 3e ch. 17 and 18).
 // Written fresh for this app at four depth levels. Nothing is copied from the textbook.
-import { mc, sata } from './helpers.js';
+import { mc, sata, extend } from './helpers.js';
+import more from './more/economy.js';
 
 const economy = {
   id: 'econ',
@@ -181,7 +182,7 @@ const questions = [
   mc('p15', 'politics', 2, 'A system in which citizens elect representatives to make decisions is a...', ['representative democracy', 'monarchy', 'totalitarian state', 'theocracy'], 0, 'The U.S. is a representative democracy.'),
 ];
 
-export default {
+export default extend({
   id: 'economy',
   title: 'The Economy and Politics',
   intro: 'How economies are organized, how work in the U.S. has changed, the difference between power and authority, kinds of government, and who really rules.',
@@ -198,4 +199,4 @@ export default {
     { term: 'totalitarianism', say: 'toh-tal-ih-TAIR-ee-un-iz-um', def: 'Total government control of life.', lesson: 'politics' },
     { term: 'pluralism', say: 'PLOOR-uh-liz-um', def: 'Power shared among many groups.', lesson: 'politics' },
   ],
-};
+}, more);
