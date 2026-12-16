@@ -1,6 +1,7 @@
 // Unit 1: Thinking Like a Sociologist (Benokraitis SOC 7e ch. 1; OpenStax Intro to Sociology 3e ch. 1).
 // Written fresh for this app at four depth levels. Nothing is copied from the textbook.
-import { mc, sata } from './helpers.js';
+import { mc, sata, extend } from './helpers.js';
+import more from './more/thinking.js';
 
 const imagination = {
   id: 'imagination',
@@ -230,7 +231,7 @@ const questions = [
   mc('p14', 'perspectives', 2, 'Which theorist is most associated with conflict theory?', ['Karl Marx', 'Talcott Parsons', 'George Herbert Mead', 'Herbert Spencer'], 0, 'Marx is the founder of the conflict tradition.'),
 ];
 
-export default {
+export default extend({
   id: 'thinking',
   title: 'Thinking Like a Sociologist',
   intro: 'What sociology is, how the sociological imagination connects your life to bigger forces, who founded the field, and the four lenses sociologists use.',
@@ -250,4 +251,4 @@ export default {
     { term: 'latent function', say: 'LAY-tent FUNK-shun', def: 'An unintended, often unrecognized consequence.', lesson: 'perspectives' },
     { term: 'intersectionality', say: 'in-ter-sek-shun-AL-ih-tee', def: 'How race, class, gender and other statuses interlock.', lesson: 'perspectives' },
   ],
-};
+}, more);

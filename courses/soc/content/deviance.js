@@ -1,6 +1,7 @@
 // Unit 7: Deviance, Crime, and Social Control (Benokraitis SOC 7e ch. 7; OpenStax 3e ch. 7).
 // Written fresh for this app at four depth levels. Nothing is copied from the textbook.
-import { mc, sata } from './helpers.js';
+import { mc, sata, extend } from './helpers.js';
+import more from './more/deviance.js';
 
 const theories = {
   id: 'theories',
@@ -190,7 +191,7 @@ const questions = [
   mc('c16', 'crime', 1, 'Putting someone in prison so they cannot hurt others while they are there is called...', ['incapacitation', 'rehabilitation', 'a reward', 'a folkway'], 0, 'Incapacitation removes the ability to offend.'),
 ];
 
-export default {
+export default extend({
   id: 'deviance',
   title: 'Deviance, Crime, and Social Control',
   intro: 'Why what counts as deviant changes, the major theories of why people break rules, the kinds of crime and how they are counted, and what punishment is for.',
@@ -208,4 +209,4 @@ export default {
     { term: 'incapacitation', say: 'in-kuh-pas-ih-TAY-shun', def: 'Punishment that removes the ability to offend.', lesson: 'crime' },
     { term: 'retribution', say: 'ret-ruh-BYOO-shun', def: 'Punishment as deserved payback.', lesson: 'crime' },
   ],
-};
+}, more);

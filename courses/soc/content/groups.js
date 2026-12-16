@@ -1,6 +1,7 @@
 // Unit 6: Groups, Organizations, and Institutions (Benokraitis SOC 7e ch. 6; OpenStax 3e ch. 6).
 // Written fresh for this app at four depth levels. Nothing is copied from the textbook.
-import { mc, sata } from './helpers.js';
+import { mc, sata, extend } from './helpers.js';
+import more from './more/groups.js';
 
 const groupsLesson = {
   id: 'groups',
@@ -193,7 +194,7 @@ const questions = [
   mc('o15', 'orgs', 4, 'Ritzer\'s "irrationality of rationality" means that...', ['rational systems can produce irrational, dehumanizing outcomes', 'bureaucracies are always efficient', 'people never follow rules', 'fast food is always healthy'], 0, 'Long "fast" food lines and dehumanized service are examples.'),
 ];
 
-export default {
+export default extend({
   id: 'groups',
   title: 'Groups, Organizations, and Institutions',
   intro: 'The groups that shape us, why people conform and obey, how leaders lead, and how large organizations and bureaucracies work, and fail.',
@@ -211,4 +212,4 @@ export default {
     { term: 'Etzioni', say: 'et-zee-OH-nee', def: 'Amitai Etzioni, who classified formal organizations.', lesson: 'orgs' },
     { term: 'McDonaldization', say: 'mik-DON-ul-dih-ZAY-shun', def: 'Ritzer: fast-food principles spreading through society.', lesson: 'orgs' },
   ],
-};
+}, more);

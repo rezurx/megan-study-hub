@@ -1,6 +1,7 @@
 // Unit 10: Race and Ethnicity (Benokraitis SOC 7e ch. 10; OpenStax 3e ch. 11).
 // Written fresh for this app at four depth levels. Nothing is copied from the textbook.
-import { mc, sata } from './helpers.js';
+import { mc, sata, extend } from './helpers.js';
+import more from './more/race.js';
 
 const concepts = {
   id: 'concepts',
@@ -160,7 +161,7 @@ const questions = [
   mc('r15', 'relations', 1, 'Making a group live in separate neighborhoods and go to separate schools is...', ['segregation', 'pluralism', 'friendship', 'amalgamation'], 0, 'Segregation separates groups.'),
 ];
 
-export default {
+export default extend({
   id: 'race',
   title: 'Race and Ethnicity',
   intro: 'Why race is a social construct with real effects, how prejudice and discrimination differ, the patterns of relations between groups, and the histories of major U.S. groups.',
@@ -179,4 +180,4 @@ export default {
     { term: 'de jure', say: 'dee JOOR-ee', def: 'By law.', lesson: 'relations' },
     { term: 'de facto', say: 'dee FAK-toh', def: 'In practice, not by law.', lesson: 'relations' },
   ],
-};
+}, more);

@@ -1,6 +1,7 @@
 // Unit 3: Culture (Benokraitis SOC 7e ch. 3; OpenStax 3e ch. 3).
 // Written fresh for this app at four depth levels. Nothing is copied from the textbook.
-import { mc, sata } from './helpers.js';
+import { mc, sata, extend } from './helpers.js';
+import more from './more/culture.js';
 
 const elements = {
   id: 'elements',
@@ -179,7 +180,7 @@ const questions = [
   mc('d16', 'diversity', 3, 'Cultures around the world becoming more alike because of global media and chains is called...', ['cultural leveling', 'cultural lag', 'counterculture', 'cultural relativism'], 0, 'Cultural leveling is the process by which cultures become more similar.'),
 ];
 
-export default {
+export default extend({
   id: 'culture',
   title: 'Culture',
   intro: 'What culture is made of (symbols, language, values and norms), how societies hold many subcultures, how we judge other cultures, and how culture changes.',
@@ -197,4 +198,4 @@ export default {
     { term: 'diffusion', say: 'dih-FYOO-zhun', def: 'Spread of cultural traits between groups.', lesson: 'diversity' },
     { term: 'counterculture', say: 'KOWN-ter-kul-chur', def: 'A group that opposes dominant cultural values.', lesson: 'diversity' },
   ],
-};
+}, more);

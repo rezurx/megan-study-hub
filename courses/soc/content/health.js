@@ -1,6 +1,7 @@
 // Unit 14: Health and Medicine (Benokraitis SOC 7e ch. 14; OpenStax 3e ch. 19).
 // Written fresh for this app at four depth levels. Nothing is copied from the textbook.
-import { mc, sata } from './helpers.js';
+import { mc, sata, extend } from './helpers.js';
+import more from './more/health.js';
 
 const social = {
   id: 'social',
@@ -172,7 +173,7 @@ const questions = [
   mc('c14', 'care', 1, 'In poorer countries, more young children die from...', ['germs, unsafe water and not enough food', 'old age', 'too much exercise', 'heart disease'], 0, 'Infectious disease and malnutrition hit children hardest.'),
 ];
 
-export default {
+export default extend({
   id: 'health',
   title: 'Health and Medicine',
   intro: 'Why health follows income, race, gender and place, Parsons\'s sick role, how conditions become medical, and how health care is paid for in the U.S. and around the world.',
@@ -189,4 +190,4 @@ export default {
     { term: 'Medicare', say: 'MED-ih-kair', def: 'Health insurance for people 65+.', lesson: 'care' },
     { term: 'epidemiological transition', say: 'ep-ih-dee-mee-uh-LOJ-ih-kul tran-ZISH-un', def: 'Shift from infectious to chronic disease.', lesson: 'care' },
   ],
-};
+}, more);

@@ -1,6 +1,7 @@
 // Unit 13: Education and Religion (Benokraitis SOC 7e ch. 13; OpenStax 3e ch. 15 and 16).
 // Written fresh for this app at four depth levels. Nothing is copied from the textbook.
-import { mc, sata } from './helpers.js';
+import { mc, sata, extend } from './helpers.js';
+import more from './more/edurel.js';
 
 const education = {
   id: 'education',
@@ -173,7 +174,7 @@ const questions = [
   mc('r15', 'religion', 4, 'Rational choice theorists such as Stark and Finke argue that U.S. religiosity is high because...', ['many religious groups compete in an open "religious marketplace"', 'the U.S. has a state church', 'Americans are less educated', 'secularization is complete'], 0, 'Competition among congregations is said to keep participation high.'),
 ];
 
-export default {
+export default extend({
   id: 'edurel',
   title: 'Education and Religion',
   intro: 'What schools teach beyond the textbook, how education can widen or narrow inequality, and what Durkheim, Marx and Weber said religion does for society.',
@@ -190,4 +191,4 @@ export default {
     { term: 'secularization', say: 'sek-yuh-ler-ih-ZAY-shun', def: 'Decline of religion\'s influence.', lesson: 'religion' },
     { term: 'predestination', say: 'pree-des-tuh-NAY-shun', def: 'Belief that God has already chosen who is saved.', lesson: 'religion' },
   ],
-};
+}, more);
