@@ -1,6 +1,7 @@
 // Unit 6: Listening in Community (Bowman ch. 6).
 // Hearing vs listening, the listening process, types and barriers, and active listening skills.
 import { q, card, term } from './kit.js';
+import * as more from './more/listening.js';
 
 const stages = {
   id: 'process',
@@ -151,7 +152,7 @@ const skills = {
   ],
 };
 
-export default {
+const unit = {
   id: 'listening',
   title: 'Listening',
   intro: 'Why listening is different from hearing, the stages and types of listening, what gets in the way, and the skills of active listening.',
@@ -204,3 +205,10 @@ export default {
     q('a16', 'active', 4, 'Derber\'s "support response" differs from the "shift response" because it:', ['Keeps the focus on the speaker', 'Shifts focus to the listener', 'Ends the conversation', 'Evaluates the speaker'], 0, 'Support responses ask follow-ups; shift responses redirect to yourself.'),
   ],
 };
+
+// Lesson 3 lives in content/more/ to keep this file a manageable size.
+unit.lessons.push(more.lesson);
+unit.glossary.push(...more.glossary);
+unit.questions.push(...more.questions);
+
+export default unit;

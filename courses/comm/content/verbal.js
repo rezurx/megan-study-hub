@@ -1,6 +1,7 @@
 // Unit 4: Verbal Messaging (Bowman ch. 4).
 // How language works (symbols, meaning, rules) and how word choices help or hurt.
 import { q, card, term } from './kit.js';
+import * as more from './more/verbal.js';
 
 const how = {
   id: 'language',
@@ -128,7 +129,7 @@ const choices = {
   ],
 };
 
-export default {
+const unit = {
   id: 'verbal',
   title: 'Verbal Messaging',
   intro: 'How language works as a system of symbols and rules, why meaning lives in people, and how to choose words that are clear, fair and effective.',
@@ -182,3 +183,10 @@ export default {
     q('w16', 'word-choices', 4, 'O\'Barr and Atkins\'s courtroom studies found that powerless speech:', ['Lowered credibility for both men and women', 'Only affected women', 'Increased credibility', 'Had no effect on juries'], 0, 'They linked the pattern to status, not gender.'),
   ],
 };
+
+// Lesson 3 lives in content/more/ to keep this file a manageable size.
+unit.lessons.push(more.lesson);
+unit.glossary.push(...more.glossary);
+unit.questions.push(...more.questions);
+
+export default unit;

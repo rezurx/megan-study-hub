@@ -1,6 +1,7 @@
 // Unit 8: Group Connections (Bowman ch. 8).
 // What makes a small group, group development, roles and norms, groupthink, and problem solving.
 import { q, card, term } from './kit.js';
+import * as more from './more/groups.js';
 
 const dynamics = {
   id: 'dynamics',
@@ -142,7 +143,7 @@ const deciding = {
   ],
 };
 
-export default {
+const unit = {
   id: 'groups',
   title: 'Group Connections',
   intro: 'How small groups form and develop, the roles members play, how groups make decisions and avoid groupthink, and how to lead group problem solving.',
@@ -195,3 +196,10 @@ export default {
     q('d16', 'deciding', 4, 'Diehl and Stroebe found interacting brainstorming groups often produce fewer ideas than nominal groups mainly because of:', ['Production blocking', 'Too many devil\'s advocates', 'Excess cohesion', 'Laissez-faire leadership'], 0, 'Waiting your turn makes people forget or drop ideas.'),
   ],
 };
+
+// Lesson 3 lives in content/more/ to keep this file a manageable size.
+unit.lessons.push(more.lesson);
+unit.glossary.push(...more.glossary);
+unit.questions.push(...more.questions);
+
+export default unit;

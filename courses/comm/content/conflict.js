@@ -1,6 +1,7 @@
 // Unit 11: Conflict and Justice (Bowman ch. 11).
 // What conflict is, conflict styles, managing conflict constructively, power, and communicating for justice.
 import { q, card, term } from './kit.js';
+import * as more from './more/conflict.js';
 
 const styles = {
   id: 'conflict-styles',
@@ -145,7 +146,7 @@ const justice = {
   ],
 };
 
-export default {
+const unit = {
   id: 'conflict',
   title: 'Conflict and Justice',
   intro: 'What conflict is, the styles people use, how to work through it constructively, how power shapes it, and how communication can stand up for fairness.',
@@ -198,3 +199,10 @@ export default {
     q('j16', 'justice', 4, 'A criticism of interest-based negotiation is that it:', ['Assumes roughly equal power and may overlook structural inequality', 'Ignores interests', 'Requires coercive power', 'Works only in courts'], 0, 'Power imbalances can distort "win-win" outcomes.'),
   ],
 };
+
+// Lesson 3 lives in content/more/ to keep this file a manageable size.
+unit.lessons.push(more.lesson);
+unit.glossary.push(...more.glossary);
+unit.questions.push(...more.questions);
+
+export default unit;

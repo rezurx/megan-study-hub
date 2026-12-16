@@ -1,6 +1,7 @@
 // Unit 7: Interpersonal Connections (Bowman ch. 7).
 // Why we form relationships, self-disclosure, relationship stages, dialectics and communication climate.
 import { q, card, term } from './kit.js';
+import * as more from './more/interpersonal.js';
 
 const forming = {
   id: 'forming',
@@ -140,7 +141,7 @@ const maintaining = {
   ],
 };
 
-export default {
+const unit = {
   id: 'interpersonal',
   title: 'Interpersonal Connections',
   intro: 'Why relationships form, how self-disclosure brings people closer, the stages and tensions relationships go through, and how to build a supportive climate.',
@@ -193,3 +194,10 @@ export default {
     q('m16', 'maintaining', 4, 'Gottman found the strongest predictor of divorce among the "four horsemen" was:', ['Contempt', 'Criticism', 'Defensiveness', 'Stonewalling'], 0, 'Contempt communicates superiority and disgust.'),
   ],
 };
+
+// Lesson 3 lives in content/more/ to keep this file a manageable size.
+unit.lessons.push(more.lesson);
+unit.glossary.push(...more.glossary);
+unit.questions.push(...more.questions);
+
+export default unit;

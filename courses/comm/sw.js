@@ -2,7 +2,7 @@
 // lessons (so updates show on the next open), cache first for pictures.
 // Scoped to this folder. Cache names start with 'comm-tutor-' and only those are ever deleted, so
 // the hub and the other course apps on this site keep their own caches.
-const VERSION = 'comm-tutor-v1';
+const VERSION = 'comm-tutor-v2';
 const PREFIX = 'comm-tutor-';
 const ASSETS = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icons/icon.webp', 'icons/icon-192.png', 'icons/icon-512.png',
@@ -12,6 +12,7 @@ const ASSETS = [
   'content/intercultural.js', 'content/interpersonal.js', 'content/listening.js', 'content/media.js',
   'content/nonverbal.js', 'content/organizational.js', 'content/research.js', 'content/self.js',
   'content/speechtypes.js', 'content/verbal.js',
+  'content/more/channels.js', 'content/more/conflict.js', 'content/more/contexts.js', 'content/more/delivery.js', 'content/more/groups.js', 'content/more/intercultural.js', 'content/more/interpersonal.js', 'content/more/listening.js', 'content/more/media.js', 'content/more/nonverbal.js', 'content/more/organizational.js', 'content/more/research.js', 'content/more/self.js', 'content/more/speechtypes.js', 'content/more/verbal.js',
   'js/app.js', 'js/catalog.js', 'js/fresh.js', 'js/speech.js', 'js/speechlab.js', 'js/store.js',
   '../../js/profiles.js', '../../js/who.js',
 ];

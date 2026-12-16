@@ -1,6 +1,7 @@
 // Unit 5: Nonverbal Messaging (Bowman ch. 5).
 // Principles and functions of nonverbal communication and its types (codes).
 import { q, card, term } from './kit.js';
+import * as more from './more/nonverbal.js';
 
 const principles = {
   id: 'nv-basics',
@@ -139,7 +140,7 @@ const codes = {
   ],
 };
 
-export default {
+const unit = {
   id: 'nonverbal',
   title: 'Nonverbal Messaging',
   intro: 'How faces, bodies, voices, touch, space, time and appearance send messages, and how they work with words.',
@@ -193,3 +194,10 @@ export default {
     q('k16', 'nv-codes', 4, 'Expectancy violations theory says our reaction to someone standing too close depends partly on:', ['The violator\'s reward value (how much we like them)', 'The room temperature only', 'Their vocabulary', 'Whether it is a weekday'], 0, 'Burgoon: valence and reward value shape whether a violation feels positive or negative.'),
   ],
 };
+
+// Lesson 3 lives in content/more/ to keep this file a manageable size.
+unit.lessons.push(more.lesson);
+unit.glossary.push(...more.glossary);
+unit.questions.push(...more.questions);
+
+export default unit;
