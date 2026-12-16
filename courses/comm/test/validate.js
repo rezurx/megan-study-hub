@@ -1,6 +1,7 @@
 // Validates every Comm Tutor unit: structure, four depth levels, question answers, ids, pool sizes,
 // style rules, speech lab config, and that the service worker precaches every app file.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { EXTRAS } from '../content/extras.js';
 import { COURSES, LEVELS, TESTS, TEXTBOOKS, COURSE_INFO, SPEECH_PRESETS, AUDIO_REVIEWS } from '../js/catalog.js';
 
 let errors = 0;
@@ -129,6 +130,17 @@ for (const m of sw.matchAll(/'((?:\.\.\/)*[\w./-]+\.(?:js|css|webp|png|html|webm
 const app = readFileSync(here('../js/app.js'), 'utf8');
 if (!app.includes("'../../../js/profiles.js'") || !existsSync(here('../../../js/profiles.js'))) fail('app.js must import the hub\'s js/profiles.js');
 if (/\u2014/.test(app + readFileSync(here('../js/speechlab.js'), 'utf8'))) fail('em dash in app code');
+// Every section has a real-life example and a test trap, and every EXTRAS key names a real section.
+{
+  const keys = new Set();
+  for (const u of COURSES.flatMap((c) => c.units)) for (const l of u.data?.lessons || []) for (const sec of l.sections) {
+    const k = `${u.id}/${sec.id}`; keys.add(k);
+    const x = EXTRAS[k];
+    if (!x || !x.example || !x.trap) fail(`missing example or trap for ${k}`);
+    else if (/\u2014/.test(x.example + x.trap)) fail(`em dash in extras ${k}`);
+  }
+  for (const k of Object.keys(EXTRAS)) if (!keys.has(k)) fail(`extras key ${k} matches no section`);
+}
 // Audio reviews: every listed MP3 and script must exist, and scripts follow the no em dash rule.
 for (const a of AUDIO_REVIEWS) {
   if (!existsSync(here(`../${a.file}`))) fail(`audio review missing: ${a.file}`);

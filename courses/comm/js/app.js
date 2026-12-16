@@ -7,6 +7,7 @@ import { renderWho } from '../../../js/who.js';
 import * as speech from './speech.js';
 import { pickFresh, spreadFresh } from './fresh.js';
 import { viewSpeechLab, viewTimer, viewOutline, viewRubric, isSpeechRoute } from './speechlab.js';
+import { viewGuides, viewGuide, extrasFor } from './guide.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -192,6 +193,8 @@ const routes = [
   [/^#\/speech\/timer$/, () => viewTimer(main)],
   [/^#\/speech\/outline$/, () => viewOutline(main)],
   [/^#\/speech\/rubric$/, () => viewRubric(main)],
+  [/^#\/guides$/, () => viewGuides(main)],
+  [/^#\/guide\/([\w-]+)$/, (id) => viewGuide(main, id)],
   [/^#\/settings$/, viewSettings],
   [/^#\/levels$/, viewLevels],
 ];
@@ -213,7 +216,7 @@ function render() {
 
 function highlightTab(hash) {
   const tab = hash.startsWith('#/review') || hash.startsWith('#/cards') ? 'review'
-    : hash.startsWith('#/quiz') || hash.startsWith('#/exam') || hash.startsWith('#/speech') ? 'quiz'
+    : hash.startsWith('#/quiz') || hash.startsWith('#/exam') || hash.startsWith('#/speech') || hash.startsWith('#/guide') ? 'quiz'
     : hash.startsWith('#/search') || hash.startsWith('#/glossary') ? 'search'
     : hash.startsWith('#/settings') || hash.startsWith('#/levels') ? 'settings' : 'home';
   $$('.tabbar a').forEach((a) => (a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
@@ -327,6 +330,7 @@ function sectionHTML(unit, lesson, sec) {
   const lvl = sectionLevel(sec);
   const s = store.getSettings();
   const spicy = s.spicy && unit.data.spicy && unit.data.spicy[sec.id];
+  const extra = extrasFor(unit.id, sec.id);
   return `
     <section class="card section" id="sec-${sec.id}" data-sec="${sec.id}">
       <div class="section-head">
@@ -337,6 +341,8 @@ function sectionHTML(unit, lesson, sec) {
       <div class="section-body">${sec.levels[lvl - 1]}</div>
       ${sec.remember ? `<div class="box meg-tip">${megImg('face', 'meg-face')}<div><h4>💡 Megan's memory trick</h4><p>${esc(sec.remember)}</p></div></div>` : ''}
       ${spicy ? `<div class="box"><h4>🌶️ Spicy mnemonic</h4><p>${esc(spicy)}</p></div>` : ''}
+      ${extra ? `<div class="box"><h4>🏥 Real-life example</h4><p>${esc(extra.example)}</p></div>
+      <div class="box trap"><h4>⚠️ Test trap</h4><p>${esc(extra.trap)}</p></div>` : ''}
       ${sec.tryIt ? `<div class="box"><h4>🗣️ Try it</h4><p>${esc(sec.tryIt)}</p></div>` : ''}
       <div class="section-tools">
         <button class="btn small" data-simpler="${sec.id}" ${lvl <= 1 ? 'disabled' : ''}>⬇ Explain simpler</button>
@@ -351,6 +357,8 @@ function sectionSpeech(unit, sec) {
   let html = `<h2>${sec.title}</h2>${sec.levels[lvl - 1]}`;
   if (sec.remember) html += `<p>Remember it. ${esc(sec.remember)}</p>`;
   if (s.spicy && unit.data.spicy && unit.data.spicy[sec.id]) html += `<p>Spicy mnemonic. ${esc(unit.data.spicy[sec.id])}</p>`;
+  const extra = extrasFor(unit.id, sec.id);
+  if (extra) html += `<p>Real-life example. ${esc(extra.example)}</p><p>Test trap. ${esc(extra.trap)}</p>`;
   if (sec.tryIt) html += `<p>Try it. ${esc(sec.tryIt)}</p>`;
   return { id: sec.id, label: sec.title, text: speech.htmlToSpeech(html) };
 }
@@ -672,6 +680,7 @@ function audioHTML() {
 function practiceLinksHTML() {
   return `<div class="grid practice-grid">
     <a class="card practice-card" href="#/exams"><span class="pc-icon">⏱️</span><h3>Mock tests</h3><p class="small muted">Timed ${TESTS.map((t) => t.name).join(', ')}, the final and unit exams.</p></a>
+    <a class="card practice-card" href="#/guides"><span class="pc-icon">📝</span><h3>Study guides</h3><p class="small muted">One printable page per test: goals, key terms, memory tricks, examples, traps and self-check questions.</p></a>
     <a class="card practice-card" href="#/speech"><span class="pc-icon">🎤</span><h3>Speech lab</h3><p class="small muted">Outline builder, practice timer with time cards, and a self-check rubric.</p></a>
   </div>`;
 }
