@@ -1,6 +1,7 @@
 // Unit 10: Organizational Connections (Bowman ch. 10).
 // How messages flow in organizations, organizational culture, leadership and workplace communication skills.
 import { q, card, term } from './kit.js';
+import * as more from './more/organizational.js';
 
 const flow = {
   id: 'org-flow',
@@ -132,7 +133,7 @@ const leading = {
   ],
 };
 
-export default {
+const unit = {
   id: 'organizational',
   title: 'Organizational Connections',
   intro: 'How messages travel through workplaces, how thinking about organizations has changed, what organizational culture is, and the leadership and professional skills that help you thrive at work.',
@@ -185,3 +186,10 @@ export default {
     q('l16', 'leading', 4, 'Kluger and DeNisi\'s meta-analysis found feedback sometimes lowers performance, especially when it:', ['Shifts attention to the self rather than the task', 'Is specific about the task', 'Is given promptly', 'Includes a plan'], 0, 'Person-focused feedback can backfire.'),
   ],
 };
+
+// Lesson 3 lives in content/more/ to keep this file a manageable size.
+unit.lessons.push(more.lesson);
+unit.glossary.push(...more.glossary);
+unit.questions.push(...more.questions);
+
+export default unit;

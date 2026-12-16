@@ -1,6 +1,7 @@
 // Unit 3: Understanding Communities and Contexts (Bowman ch. 3).
 // The contexts of communication, communities and co-cultures, identity, and communication ethics.
 import { q, card, term } from './kit.js';
+import * as more from './more/contexts.js';
 
 const contexts = {
   id: 'levels',
@@ -136,7 +137,7 @@ const ethics = {
   ],
 };
 
-export default {
+const unit = {
   id: 'contexts',
   title: 'Communities and Contexts',
   intro: 'The settings where communication happens, the communities and co-cultures we belong to, and the ethics and power that shape every message.',
@@ -190,3 +191,10 @@ export default {
     q('e16', 'ethics', 4, 'Which ethical framework judges a message mainly by its outcomes?', ['Consequentialism', 'Deontology', 'Virtue ethics', 'Dialogic ethics'], 0, 'Deontology judges duties and rules; consequentialism judges results.'),
   ],
 };
+
+// Lesson 3 lives in content/more/ to keep this file a manageable size.
+unit.lessons.push(more.lesson);
+unit.glossary.push(...more.glossary);
+unit.questions.push(...more.questions);
+
+export default unit;

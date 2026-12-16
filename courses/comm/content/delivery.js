@@ -1,6 +1,7 @@
 // Unit 13: Public Expression: Audience Analysis and Speech Delivery (Bowman ch. 13).
 // Audience analysis, speaking anxiety, methods of delivery, voice and body, and visual aids.
 import { q, card, term } from './kit.js';
+import * as more from './more/delivery.js';
 
 const audience = {
   id: 'audience',
@@ -132,7 +133,7 @@ const delivering = {
   ],
 };
 
-export default {
+const unit = {
   id: 'delivery',
   title: 'Audience Analysis and Delivery',
   intro: 'How to analyze and adapt to your audience, manage speaking anxiety, choose a delivery method, and use your voice, body and visual aids effectively.',
@@ -185,3 +186,10 @@ export default {
     q('d16', 'delivering', 4, 'Mayer\'s redundancy principle suggests that slides:', ['Should not duplicate what the speaker says word for word', 'Should contain every word of the speech', 'Should have no images', 'Should always be read aloud'], 0, 'Duplicate text and narration reduce learning.'),
   ],
 };
+
+// Lesson 3 lives in content/more/ to keep this file a manageable size.
+unit.lessons.push(more.lesson);
+unit.glossary.push(...more.glossary);
+unit.questions.push(...more.questions);
+
+export default unit;

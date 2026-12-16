@@ -1,6 +1,7 @@
 // Unit 12: New Media (Bowman ch. 12; Appendix A, media processes and effects, folded in).
 // Mediated and computer-mediated communication, online identity and relationships, media effects and literacy.
 import { q, card, term } from './kit.js';
+import * as more from './more/media.js';
 
 const online = {
   id: 'online',
@@ -131,7 +132,7 @@ const effects = {
   ],
 };
 
-export default {
+const unit = {
   id: 'media',
   title: 'New Media',
   intro: 'How digital media change communication, identity and relationships, what media effects research says, and how to be media literate.',
@@ -185,3 +186,10 @@ export default {
     q('e16', 'effects', 4, 'Inoculation (prebunking) research suggests resistance to misinformation is built by:', ['Warning people about manipulation techniques in advance', 'Never discussing misinformation', 'Only correcting after exposure', 'Banning all social media'], 0, 'Pre-exposure to weakened tactics builds resistance.'),
   ],
 };
+
+// Lesson 3 lives in content/more/ to keep this file a manageable size.
+unit.lessons.push(more.lesson);
+unit.glossary.push(...more.glossary);
+unit.questions.push(...more.questions);
+
+export default unit;

@@ -1,6 +1,7 @@
 // Unit 1: Messages and Channels (Bowman ch. 1).
 // What communication is, the three classic models, channels and noise, and communication competence.
 import { q, card, term } from './kit.js';
+import * as more from './more/channels.js';
 
 const what = {
   id: 'what',
@@ -144,7 +145,7 @@ const channels = {
   ],
 };
 
-export default {
+const unit = {
   id: 'channels',
   title: 'Messages and Channels',
   intro: 'What communication is, how the classic models describe it, how to pick a channel, and what makes someone a competent communicator.',
@@ -199,3 +200,10 @@ export default {
     q('c17', 'channels-noise', 4, 'Channel expansion theory explains that:', ['A channel feels richer as you gain experience with it and the person', 'Face to face always loses to email', 'Richness is fixed for every channel', 'Only managers choose channels'], 0, 'Experience with the medium, topic and partner increases perceived richness.'),
   ],
 };
+
+// Lesson 3 lives in content/more/ to keep this file a manageable size.
+unit.lessons.push(more.lesson);
+unit.glossary.push(...more.glossary);
+unit.questions.push(...more.questions);
+
+export default unit;

@@ -1,6 +1,7 @@
 // Unit 14: Public Expression: Speech Types and Contexts (Bowman ch. 14).
 // Informative, persuasive and special occasion speeches; ethos, pathos, logos; reasoning and fallacies.
 import { q, card, term } from './kit.js';
+import * as more from './more/speechtypes.js';
 
 const informing = {
   id: 'informing',
@@ -165,7 +166,7 @@ const persuading = {
   ],
 };
 
-export default {
+const unit = {
   id: 'speechtypes',
   title: 'Speech Types and Contexts',
   intro: 'How to inform clearly, mark special occasions well, persuade ethically with ethos, pathos and logos, and reason soundly without fallacies.',
@@ -219,3 +220,10 @@ export default {
     q('p16', 'persuading', 4, 'In the elaboration likelihood model, lasting attitude change is most likely through the:', ['Central route, when the audience is motivated and able to think carefully', 'Peripheral route, using attractive speakers', 'Bandwagon route', 'Visualization step only'], 0, 'Careful processing produces durable change.'),
   ],
 };
+
+// Lesson 3 lives in content/more/ to keep this file a manageable size.
+unit.lessons.push(more.lesson);
+unit.glossary.push(...more.glossary);
+unit.questions.push(...more.questions);
+
+export default unit;

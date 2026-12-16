@@ -1,6 +1,7 @@
 // Unit 9: Intercultural Connections (Bowman ch. 9).
 // Culture and its dimensions, barriers like ethnocentrism, and intercultural competence.
 import { q, card, term } from './kit.js';
+import * as more from './more/intercultural.js';
 
 const culture = {
   id: 'culture',
@@ -134,7 +135,7 @@ const competence = {
   ],
 };
 
-export default {
+const unit = {
   id: 'intercultural',
   title: 'Intercultural Connections',
   intro: 'What culture is, how cultures differ, what gets in the way of understanding, and how to build intercultural competence and humility.',
@@ -187,3 +188,10 @@ export default {
     q('i16', 'competence', 4, 'In Bennett\'s DMIS, which stage is ethnorelative?', ['Adaptation', 'Denial', 'Defense', 'Minimization'], 0, 'Denial, defense and minimization are ethnocentric stages.'),
   ],
 };
+
+// Lesson 3 lives in content/more/ to keep this file a manageable size.
+unit.lessons.push(more.lesson);
+unit.glossary.push(...more.glossary);
+unit.questions.push(...more.questions);
+
+export default unit;

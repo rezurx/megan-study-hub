@@ -1,6 +1,7 @@
 // Unit 15: Public Expression: Researching and Organizing Speeches (Bowman ch. 15).
 // Topic and purpose, finding and citing sources, supporting material, organizational patterns, outlines and transitions.
 import { q, card, term } from './kit.js';
+import * as more from './more/research.js';
 
 const researching = {
   id: 'researching',
@@ -141,7 +142,7 @@ const organizing = {
   ],
 };
 
-export default {
+const unit = {
   id: 'research',
   title: 'Researching and Organizing Speeches',
   intro: 'How to go from topic to thesis, find and cite credible sources, choose an organizational pattern, and build introductions, conclusions and outlines.',
@@ -195,3 +196,10 @@ export default {
     q('o16', 'organizing', 4, 'In classical arrangement, the part of the speech that answers opposing arguments is the:', ['Refutatio', 'Exordium', 'Narratio', 'Peroratio'], 0, 'Exordium opens; peroratio closes; refutatio refutes.'),
   ],
 };
+
+// Lesson 3 lives in content/more/ to keep this file a manageable size.
+unit.lessons.push(more.lesson);
+unit.glossary.push(...more.glossary);
+unit.questions.push(...more.questions);
+
+export default unit;

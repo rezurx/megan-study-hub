@@ -1,6 +1,7 @@
 // Unit 2: Our Audience: The Self and Others (Bowman ch. 2).
 // Self-concept, self-esteem, self-presentation, and how we perceive other people.
 import { q, card, term } from './kit.js';
+import * as more from './more/self.js';
 
 const selfConcept = {
   id: 'self-concept',
@@ -134,7 +135,7 @@ const perception = {
   ],
 };
 
-export default {
+const unit = {
   id: 'self',
   title: 'The Self and Others',
   intro: 'How your sense of self is built through communication, how you present yourself, and how you perceive and explain other people.',
@@ -188,3 +189,10 @@ export default {
     q('p16', 'perception', 4, 'Cross-cultural research on the fundamental attribution error suggests it is:', ['Weaker in collectivistic cultures that attend more to context', 'Exactly the same in every culture', 'Found only in children', 'Unrelated to culture or context'], 0, 'Morris and Peng and others found cultural variation, so some call it correspondence bias.'),
   ],
 };
+
+// Lesson 3 lives in content/more/ to keep this file a manageable size.
+unit.lessons.push(more.lesson);
+unit.glossary.push(...more.glossary);
+unit.questions.push(...more.questions);
+
+export default unit;
